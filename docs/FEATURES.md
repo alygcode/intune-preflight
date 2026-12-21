@@ -153,6 +153,7 @@ _Every setting from every applied policy, merged, filterable, and traceable back
 - **Resizable columns and a column picker** — show and hide columns Intune-style; your layout persists.
 - **Source tracing** — every setting shows which policy set it, and where that policy has a page in the admin center its name is a link to it (see [Open in Intune](#open-in-intune)).
 - **Human-readable names and values** — Settings Catalog settings resolve to their real display names and option labels (e.g. "Enabled") rather than raw definition IDs.
+- **Potential impact** — expand a setting's impact in the baseline to see curated, Microsoft-linked Windows guidance for VPN over cellular, clipboard history and Defender real-time monitoring. Guidance describes what a recognized value can do *if applied*, not whether it landed or whether the device will break. Settings and values outside this small catalog, overlaps and disagreements are **not assessed**, not safe by default; check prerequisites and pilot on a real device.
 - **Export** — an Excel workbook, CSV or JSON of the full merged baseline, from one **Export ▾** menu.
 
 ## CSP paths & OMA-URIs

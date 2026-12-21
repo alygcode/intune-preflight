@@ -5,6 +5,7 @@ import { cspRef, isLegacyRow, type DisplayRow } from "./baselineRow.ts";
 import { CspRef } from "./CspRef.tsx";
 import { PolicyName } from "./PolicyName.tsx";
 import { SettingValue } from "./SettingValue.tsx";
+import { SettingImpact } from "./SettingImpact.tsx";
 
 /**
  * The merged baseline for a narrow window: the same rows the desktop data grid
@@ -227,6 +228,8 @@ function SettingCard({ row }: { row: DisplayRow }) {
           </span>
         </div>
       )}
+
+      <SettingImpact impact={row.impact} />
 
       {/* The CSP path is the longest thing here and the least often wanted, so
           it is one tap away rather than wrapping across four lines by default. */}
