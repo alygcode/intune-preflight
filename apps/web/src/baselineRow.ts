@@ -1,4 +1,5 @@
 import type { PolicyKind, ResolutionRule, SimulationResult } from "@intune-preflight/shared";
+import { assessSettingImpact, type SettingImpact } from "./impactAssessment.ts";
 
 /**
  * One merged-baseline setting, ready to render.
@@ -15,7 +16,7 @@ import type { PolicyKind, ResolutionRule, SimulationResult } from "@intune-prefl
  * policy and a legacy Endpoint Security intent must appear under it whichever
  * source the merge happened to reach first.
  */
-export type DisplayRow =
+export type DisplayRow = { impact: SettingImpact } & (
   | {
       kind: "normal";
       sourceKinds: PolicyKind[];
@@ -66,7 +67,8 @@ export type DisplayRow =
       displayName: string;
       value: string;
       sources: string[];
-    };
+    }
+);
 
 /** The real CSP path if we resolved one, else the setting id (OMA-URI / type:key). */
 export const cspRef = (r: DisplayRow) => r.cspPath ?? r.settingId;
@@ -100,6 +102,7 @@ export function buildRows(simulation: SimulationResult): DisplayRow[] {
     if (layered) {
       rows.push({
         kind: "layered",
+        impact: assessSettingImpact(s, "layered"),
         sourceKinds: [...new Set(layered.values.map((v) => v.sourceKind))],
         settingId: s.settingId,
         cspPath: s.cspPath,
@@ -115,6 +118,7 @@ export function buildRows(simulation: SimulationResult): DisplayRow[] {
     if (conflict) {
       rows.push({
         kind: "conflict",
+        impact: assessSettingImpact(s, "conflict"),
         sourceKinds: [...new Set(conflict.values.map((v) => v.sourceKind))],
         settingId: s.settingId,
         cspPath: s.cspPath,
@@ -129,6 +133,7 @@ export function buildRows(simulation: SimulationResult): DisplayRow[] {
     if (overlap) {
       rows.push({
         kind: "overlap",
+        impact: assessSettingImpact(s, "overlap"),
         sourceKinds: [...new Set(overlap.sourcePolicies.map((sp) => sp.sourceKind))],
         settingId: s.settingId,
         cspPath: s.cspPath,
@@ -142,6 +147,7 @@ export function buildRows(simulation: SimulationResult): DisplayRow[] {
     }
     rows.push({
       kind: "normal",
+      impact: assessSettingImpact(s, "normal"),
       sourceKinds: [s.sourceKind],
       sourceLegacyTemplate: s.sourceLegacyTemplate,
       settingId: s.settingId,

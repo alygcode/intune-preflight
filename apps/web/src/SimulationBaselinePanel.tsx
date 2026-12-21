@@ -17,6 +17,7 @@ import { CspRef } from "./CspRef.tsx";
 import { saveDownload } from "./download.ts";
 import { PolicyName } from "./PolicyName.tsx";
 import { SettingValue } from "./SettingValue.tsx";
+import { SettingImpact } from "./SettingImpact.tsx";
 import { ExportMenu } from "./ExportMenu.tsx";
 import { SnapshotMenu } from "./SnapshotMenu.tsx";
 import { readStored, readStoredJson, writeStored } from "./storage.ts";
@@ -282,15 +283,18 @@ export function SimulationBaselinePanel({
           "setting",
           "px-3 py-2 align-top text-slate-200",
           i === 0 ? (
-            <span className="inline-flex flex-wrap items-center gap-1">
-              {r.displayName}
-              <span
-                className="rounded bg-indigo-500/20 px-1 py-0.5 text-[9px] font-medium text-indigo-300"
-                title={resolutionRuleDetail(r.rule)}
-              >
-                {resolutionRuleLabel(r.rule)}
+            <div>
+              <span className="inline-flex flex-wrap items-center gap-1">
+                {r.displayName}
+                <span
+                  className="rounded bg-indigo-500/20 px-1 py-0.5 text-[9px] font-medium text-indigo-300"
+                  title={resolutionRuleDetail(r.rule)}
+                >
+                  {resolutionRuleLabel(r.rule)}
+                </span>
               </span>
-            </span>
+              <SettingImpact impact={r.impact} />
+            </div>
           ) : (
             ""
           )
@@ -319,7 +323,14 @@ export function SimulationBaselinePanel({
       return [
         <tr key={r.settingId} className="border-t border-ink-800">
           {cell("cspArea", "px-3 py-2 align-top text-slate-400", r.cspArea)}
-          {cell("setting", "px-3 py-2 align-top text-slate-200", r.displayName)}
+          {cell(
+            "setting",
+            "px-3 py-2 align-top text-slate-200",
+            <>
+              {r.displayName}
+              <SettingImpact impact={r.impact} />
+            </>
+          )}
           {cell(
             "value",
             "truncate px-3 py-2 align-top text-slate-300",
@@ -348,7 +359,18 @@ export function SimulationBaselinePanel({
       return r.values.map((v, i) => (
         <tr key={`${r.settingId}-c-${i}`} className="border-t border-ink-800 bg-amber-500/10">
           {cell("cspArea", "px-3 py-2 align-top text-slate-400", i === 0 ? r.cspArea : "")}
-          {cell("setting", "px-3 py-2 align-top text-slate-200", i === 0 ? r.displayName : "")}
+          {cell(
+            "setting",
+            "px-3 py-2 align-top text-slate-200",
+            i === 0 ? (
+              <>
+                {r.displayName}
+                <SettingImpact impact={r.impact} />
+              </>
+            ) : (
+              ""
+            )
+          )}
           {cell(
             "value",
             "truncate px-3 py-2 align-top text-slate-300",
@@ -376,7 +398,14 @@ export function SimulationBaselinePanel({
         onClick={() => toggleOverlap(r.settingId)}
       >
         {cell("cspArea", "px-3 py-2 align-top text-slate-400", r.cspArea)}
-        {cell("setting", "px-3 py-2 align-top text-slate-200", r.displayName)}
+        {cell(
+          "setting",
+          "px-3 py-2 align-top text-slate-200",
+          <>
+            {r.displayName}
+            <SettingImpact impact={r.impact} />
+          </>
+        )}
         {cell(
           "value",
           "truncate px-3 py-2 align-top text-slate-300",
